@@ -32,7 +32,111 @@ Developed by: Mohammed Ghufran P
 Registeration Number : 212225230178
 */
 ```
+### activity_main.xml:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
 
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Android Life Cycle"
+        app:layout_constraintBottom_toTopOf="@+id/textView2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.417"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="332dp"
+        android:text="Welcome to Android Studio"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.452"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+### Main Activity.java:
+```
+package com.example.exp11;
+
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        Toast t= Toast.makeText(getApplicationContext(),"OnCreate Successfull",Toast.LENGTH_LONG);
+        t.show();
+    }
+    @Override
+    protected void onStart(){
+        super.onStart();
+        Toast t=Toast.makeText(getApplicationContext(),"OnStart Successfull",Toast.LENGTH_LONG);
+        t.show();
+    }
+
+    @Override
+    protected void onResume(){
+        super.onResume();
+        Toast t=Toast.makeText(getApplicationContext(),"OnResume Successfull",Toast.LENGTH_LONG);
+        t.show();
+    }
+
+    @Override
+    protected void onPause(){
+        super.onPause();
+        Toast t=Toast.makeText(getApplicationContext(),"OnPause Successfull",Toast.LENGTH_LONG);
+        t.show();
+    }
+
+    @Override
+    protected void onStop(){
+        super.onStop();
+        Toast t=Toast.makeText(MainActivity.this,"OnStop Successfull",Toast.LENGTH_LONG);
+        t.show();
+    }
+
+    @Override
+    protected void onRestart(){
+        super.onRestart();
+        Toast t=Toast.makeText(MainActivity.this,"OnRestart Successfull",Toast.LENGTH_LONG);
+        t.show();
+    }
+    @Override
+    protected void onDestroy(){
+        super.onDestroy();
+        Toast t=Toast.makeText(MainActivity.this,"OnDestroy Successfull",Toast.LENGTH_LONG);
+        t.show();
+    }
+}
+```
 ## OUTPUT
 <img width="578" height="1280" alt="906bd550-b3a0-47eb-bbb5-5513fa9ba1fe" src="https://github.com/user-attachments/assets/0335406e-9797-45d1-8902-8ad040bf6302" />
 <img width="578" height="1280" alt="923c0a1a-fb80-4c81-b571-2ba0a1ac7a79" src="https://github.com/user-attachments/assets/a747b57b-fd25-43de-930e-b0f072e49062" />
